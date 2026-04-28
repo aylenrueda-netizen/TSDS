@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultora Patito - ISFT 220</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Gama de Rosados Pasteles */
+            --rosa-fuerte: #ff85a2;
+            --rosa-medio: #ffafcc;
+            --rosa-claro: #fbb1bd;
+            --rosa-suave: #ffe5ec;
+            --lavanda-pastel: #f7d9ff;
+            --fondo: #fff5f7;
+            --texto: #4d4d4d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--fondo);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        /* Header Estilo Rosado */
+        header {
+            background-color: white;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(255, 133, 162, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 1.5rem;
+            color: var(--rosa-fuerte);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--texto);
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: 0.3s;
+        }
+
+        nav a:hover { 
+            color: var(--rosa-fuerte); 
+        }
+
+        /* Sección Hero con Degradado Rosado */
+        .hero {
+            background: linear-gradient(135deg, var(--rosa-medio), var(--lavanda-pastel));
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Contenedores */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(255, 175, 204, 0.1);
+            border: 1px solid var(--rosa-suave);
+        }
+
+        h2 {
+            color: var(--rosa-fuerte);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--rosa-medio);
+            padding-left: 15px;
+        }
+
+        /* Roles Grid en Tonos Rosas */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .role-card {
+            background: var(--rosa-suave);
+            padding: 20px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            border: 1px solid var(--rosa-claro);
+            transition: transform 0.3s;
+        }
+
+        .role-card:hover {
+            transform: scale(1.02);
+        }
+
+        .role-card strong { 
+            color: #c9184a; 
+        }
+
+        /* Tabla de Presupuesto Rosada */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        th {
+            background-color: var(--rosa-medio);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--rosa-suave);
+        }
+
+        .total-row {
+            font-weight: 600;
+            font-size: 1.2rem;
+            background-color: var(--lavanda-pastel);
+            color: #c9184a;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            color: var(--rosa-fuerte);
+            font-weight: 300;
+        }
+
+        .contact-info {
+            margin-top: 20px;
+            border-top: 2px dashed var(--rosa-medio);
+            padding-top: 20px;
+        }
+
+        /* Scrollbar personalizada para combinar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--fondo);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--rosa-medio);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Consultora Patito</div>
+        <nav>
+            <a href="#sistema">Sistema</a>
+            <a href="#roles">Roles</a>
+            <a href="#presupuesto">Presupuesto</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>PROYECTO CONTADOR DE VALIJAS</h1>
+        <p>Solución Integral de Conteo y Clasificación para Aeropuertos</p>
+    </div>
+
+    <div class="container">
+        
+        <section id="sistema">
+            <h2>Definición del Sistema</h2>
+            <p><strong>Detección Física:</strong> Un sensor de barrera láser colocado a los lados de la cinta. Cada vez que el haz de luz se interrumpe, se registra un objeto.</p>
+            <br>
+            <p><strong>Visión Artificial:</strong> Una cámara cenital (desde arriba) que utiliza un algoritmo de detección de objetos (como YOLOv8). Esto permite diferenciar una valija de otros objetos, evitando falsos positivos.</p>
+            <br>
+            <p><strong>Lógica Temporal:</strong> Aplicamos <em>Timestamping</em> para asignar marcas de tiempo exactas y <em>Bucketing</em> para agrupar los datos en los turnos Mañana, Tarde y Noche.</p>
+        </section>
+
+        <section id="roles">
+            <h2>Selección de Roles</h2>
+            <div class="roles-grid">
+                <div class="role-card"><strong>Admin. de Sistemas:</strong> Gestiona la infraestructura donde se aloja la aplicación.</div>
+                <div class="role-card"><strong>Diseñador Gráfico:</strong> Define la interfaz de usuario y la experiencia visual.</div>
+                <div class="role-card"><strong>Admin. de Cuentas:</strong> Enlace con el cliente y asegura que la solución cumpla sus necesidades.</div>
+                <div class="role-card"><strong>Arquitecto:</strong> Traduce requisitos en soluciones técnicas robustas.</div>
+                <div class="role-card"><strong>Desarrollador:</strong> Implementa la lógica y el código del sistema.</div>
+            </div>
+        </section>
+
+        <section id="presupuesto">
+            <h2>Presupuesto Industrial</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Componente / Servicio</th>
+                        <th>Detalle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Controlador Industrial</td><td>PLC Siemens Logo! 8</td></tr>
+                    <tr><td>Cámara IP</td><td>Hikvision DeepinMind (IA)</td></tr>
+                    <tr><td>Sensores</td><td>Fotoeléctricos SICK</td></tr>
+                    <tr><td>Procesamiento</td><td>Mini PC Industrial (NUC)</td></tr>
+                    <tr><td>Energía</td><td>Gabinete con Riel DIN, térmicas y UPS</td></tr>
+                    <tr><td>Infraestructura</td><td>Cableado FTP Cat6 + Switch Industrial</td></tr>
+                    <tr><td>Servicios</td><td>Instalación, configuración y monitoreo</td></tr>
+                    <tr class="total-row">
+                        <td>TOTAL INVERSIÓN</td>
+                        <td>$5.300.000 ARS</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="contacto" style="text-align: center;">
+            <h2>Contacto del Proyecto</h2>
+            <div class="contact-info">
+                <p><strong>Aylen Soledad Rueda</strong></p>
+                <p>1161886087</p>
+                <p>aylenrueda@isft220.edu.ar</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Prácticas Profesionalizantes - Ciclo Lectivo 2026</p>
+        <p>Instituto Superior de Formación Técnica N° 220</p>
+    </footer>
+
+</body>
+</html>
